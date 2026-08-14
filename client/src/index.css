@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --color-bg: #0a0e17;
+  --color-bg-alt: #0d1424;
+  --color-surface: #111827;
+  --color-surface-alt: #161f33;
+  --color-ink: #e6eaf2;
+  --color-ink-soft: #8e98b0;
+  --color-ink-dim: #5b6584;
+  --color-border: #232d42;
+  --color-border-hover: #364259;
+
+  --color-accent: #2dd4ee;
+  --color-accent-dark: #17b7d0;
+  --color-accent-soft: rgba(45, 212, 238, 0.1);
+  --color-accent-2: #b083f7;
+  --color-accent-2-soft: rgba(176, 131, 247, 0.1);
+  --color-accent-3: #fbbf5a;
+  --color-accent-3-soft: rgba(251, 191, 90, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle dot-grid backdrop for dark panels */
+.bg-grid {
+  background-image: radial-gradient(circle, rgba(230, 234, 242, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #06141c;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-hover);
+  border-radius: 999px;
+  border: 2px solid var(--color-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-dark);
+}
+
+/* Blinking terminal cursor */
+@keyframes blink-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.caret-blink {
+  animation: blink-caret 1s step-end infinite;
+}
+
+/* Gentle floating glow blobs used behind the hero */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-14px, 18px);
+  }
+}
+.float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
