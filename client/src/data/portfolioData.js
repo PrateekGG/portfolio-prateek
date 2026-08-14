@@ -63,6 +63,7 @@ export const projects = [
     tech: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "Node.js"],
     liveUrl: "https://docs-raidenbot-xyz.vercel.app/docs",
     repoUrl: "",
+    images: ["/images/projects/raiden-docs-1.png", "/images/projects/raiden-docs-2.png"],
   },
   {
     title: "Gas Agency Management System",
@@ -72,6 +73,7 @@ export const projects = [
     tech: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "Node.js"],
     liveUrl: "",
     repoUrl: "",
+    images: ["/images/projects/gas-agency-1.png", "/images/projects/gas-agency-2.png"],
   },
 ];
 
