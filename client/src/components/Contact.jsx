@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { profile } from "../data/portfolioData";
+import SectionHeading from "./SectionHeading";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -102,18 +103,11 @@ export default function Contact() {
   return (
     <section id="contact" className="bg-[var(--color-bg-alt)] py-20 sm:py-28">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)]">
-            <span className="text-[var(--color-ink-dim)]">// </span>contact
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--color-ink)] sm:text-4xl">
-            Let's build something together
-          </h2>
-          <p className="mt-3 text-base text-[var(--color-ink-soft)] sm:text-lg">
-            Have an opportunity, a project, or just want to say hi? Send a message below or reach
-            me directly.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="contact"
+          title="Let's build something together"
+          description="Have an opportunity, a project, or just want to say hi? Send a message below or reach me directly."
+        />
 
         <div className="mt-10 grid gap-8 md:grid-cols-5">
           <div className="md:col-span-2">

@@ -66,6 +66,36 @@ export const projects = [
     images: ["/images/projects/raiden-docs-1.png", "/images/projects/raiden-docs-2.png"],
   },
   {
+    title: "RAGNova",
+    period: "Aug 2026 — Nov 2026",
+    description:
+      "An offline multimodal Retrieval-Augmented Generation (RAG) system for querying PDFs, DOCX files, images, and audio in natural language with zero cloud APIs. Built with local LLMs, cross-modal semantic search across text, image, and audio, a Streamlit chat UI with clickable numbered source citations, and contract-tested pipelines.",
+    tech: ["Python", "Streamlit", "RAG", "Local LLMs", "Multimodal Search", "pytest"],
+    liveUrl: "",
+    repoUrl: "https://github.com/PrateekGG/RAGNOVA",
+    images: [],
+  },
+  {
+    title: "BareWeb",
+    period: "Aug 2026 — Oct 2026",
+    description:
+      "A zero-runtime-dependency Node.js web server framework built as a lightweight, high-performance alternative to Express.js. Features an O(K) Radix Tree router, async middleware pipeline, sub-router mounting, built-in CORS/static serving/cookie/streaming body parsers, TypeScript declarations, and a native node:test suite — achieving ~3.5× Express.js throughput on simple routes and 7–9× on large route tables.",
+    tech: ["Node.js", "JavaScript", "TypeScript", "Radix Tree", "Docker"],
+    liveUrl: "",
+    repoUrl: "https://github.com/PrateekGG/BareWeb",
+    images: [],
+  },
+  {
+    title: "Sakthi Dental Clinic",
+    period: "Aug 2026",
+    description:
+      "A multi-page full-stack MERN client website for Sakthi Dental Clinic (Hosur) featuring Home, About, a 15-treatment catalogue, patient FAQs accordion, Privacy Policy, and a dual-validated lead-capture contact form backed by Express, express-validator, and MongoDB.",
+    tech: ["React", "Vite", "Tailwind CSS", "Express", "MongoDB"],
+    liveUrl: "https://sakthi-dental-client.vercel.app",
+    repoUrl: "https://github.com/PrateekGG/sakthi-dental-clinic",
+    images: [],
+  },
+  {
     title: "Gas Agency Management System",
     period: "Sep 2025 — Jan 2026",
     description:

@@ -1,9 +1,17 @@
 import mongoose from "mongoose";
 
-let isConnected = false;
+let connectionPromise = null;
 
+/**
+ * Connect to MongoDB, reusing an active connection or in-flight promise
+ * across serverless invocations.
+ */
 export async function connectDB() {
-  if (isConnected) return;
+  if (mongoose.connection.readyState === 1) return;
+
+  if (connectionPromise) {
+    return connectionPromise;
+  }
 
   const uri = process.env.MONGODB_URI;
   if (!uri) {
@@ -12,7 +20,15 @@ export async function connectDB() {
     );
   }
 
-  await mongoose.connect(uri);
-  isConnected = true;
-  console.log("MongoDB connected");
+  connectionPromise = mongoose
+    .connect(uri)
+    .then(() => {
+      console.log("MongoDB connected");
+    })
+    .catch((err) => {
+      connectionPromise = null;
+      throw err;
+    });
+
+  return connectionPromise;
 }

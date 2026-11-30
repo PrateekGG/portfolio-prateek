@@ -1,13 +1,24 @@
-// Quick smoke test for contact form validation — no database required.
+// Quick smoke test for contact form validation, rate limiting, and admin auth — no database required.
 // Run with: node src/__smoke__/validation.test.mjs
 import express from "express";
 import request from "supertest";
 import { contactValidationRules, handleValidationErrors } from "../middleware/validateContact.js";
+import { createRateLimiter } from "../middleware/rateLimit.js";
+import { requireAdmin } from "../middleware/requireAdmin.js";
 
 const app = express();
 app.use(express.json());
-app.post("/api/contact", contactValidationRules, handleValidationErrors, (_req, res) => {
-  res.status(201).json({ message: "ok" });
+app.post(
+  "/api/contact",
+  createRateLimiter({ windowMs: 60_000, max: 5 }),
+  contactValidationRules,
+  handleValidationErrors,
+  (_req, res) => {
+    res.status(201).json({ message: "ok" });
+  }
+);
+app.get("/api/contact", requireAdmin, (_req, res) => {
+  res.json([]);
 });
 
 let passed = 0;
@@ -24,7 +35,7 @@ function check(name, condition) {
 }
 
 async function run() {
-  console.log("Contact form validation smoke test");
+  console.log("Contact form validation & middleware smoke test");
 
   const valid = {
     name: "Jane Doe",
@@ -46,6 +57,20 @@ async function run() {
 
   const res5 = await request(app).post("/api/contact").send({});
   check("rejects an empty payload", res5.status === 400);
+
+  // 6th request from same IP should hit the rate limit (max 5)
+  const res6 = await request(app).post("/api/contact").send(valid);
+  check("rate limits after max requests", res6.status === 429);
+
+  // Admin auth check when ADMIN_SECRET is set
+  process.env.ADMIN_SECRET = "test-secret";
+  const res7 = await request(app).get("/api/contact");
+  check("rejects unauthenticated GET /api/contact when ADMIN_SECRET is set", res7.status === 401);
+
+  const res8 = await request(app)
+    .get("/api/contact")
+    .set("x-admin-secret", "test-secret");
+  check("allows GET /api/contact with valid x-admin-secret", res8.status === 200);
 
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed > 0 ? 1 : 0);

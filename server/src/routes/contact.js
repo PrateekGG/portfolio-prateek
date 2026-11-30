@@ -1,11 +1,14 @@
 import { Router } from "express";
 import Message from "../models/Message.js";
 import { contactValidationRules, handleValidationErrors } from "../middleware/validateContact.js";
+import { requireAdmin } from "../middleware/requireAdmin.js";
+import { createRateLimiter } from "../middleware/rateLimit.js";
 
 const router = Router();
+const contactLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 5 });
 
 // POST /api/contact
-router.post("/", contactValidationRules, handleValidationErrors, async (req, res) => {
+router.post("/", contactLimiter, contactValidationRules, handleValidationErrors, async (req, res) => {
   try {
     const { name, email, subject, message } = req.body;
 
@@ -21,8 +24,8 @@ router.post("/", contactValidationRules, handleValidationErrors, async (req, res
   }
 });
 
-// GET /api/contact — list saved messages (useful for local dev / admin check)
-router.get("/", async (_req, res) => {
+// GET /api/contact — list saved messages (protected by ADMIN_SECRET in production)
+router.get("/", requireAdmin, async (_req, res) => {
   try {
     const messages = await Message.find().sort({ createdAt: -1 }).limit(50);
     return res.json(messages);

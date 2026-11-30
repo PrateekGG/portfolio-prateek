@@ -8,7 +8,7 @@ export default function Projects() {
         <SectionHeading
           eyebrow="projects"
           title="Things I've built"
-          description="Freelance, production-facing projects covering documentation platforms and business management systems."
+          description="Production-facing web applications and open-source developer tools."
         />
 
         <div className="mt-12 grid gap-8 md:grid-cols-2">
@@ -70,7 +70,7 @@ export default function Projects() {
                 </div>
 
                 <div className="mt-6 flex gap-4">
-                  {project.liveUrl ? (
+                  {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
@@ -82,20 +82,24 @@ export default function Projects() {
                         <path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </a>
-                  ) : (
-                    <span className="font-mono text-sm font-medium text-[var(--color-ink-dim)]">
-                      private / client project
-                    </span>
                   )}
                   {project.repoUrl && (
                     <a
                       href={project.repoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-[var(--color-ink-soft)] hover:text-[var(--color-accent)]"
+                      className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-[var(--color-accent)] hover:text-[var(--color-accent-dark)]"
                     >
                       source
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
                     </a>
+                  )}
+                  {!project.liveUrl && !project.repoUrl && (
+                    <span className="font-mono text-sm font-medium text-[var(--color-ink-dim)]">
+                      private / client project
+                    </span>
                   )}
                 </div>
               </div>

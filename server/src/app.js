@@ -4,6 +4,9 @@ import contactRouter from "./routes/contact.js";
 
 const app = express();
 
+// Trust first proxy (e.g., Vercel) so req.ip reflects the client IP for rate limiting
+app.set("trust proxy", 1);
+
 const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
   .split(",")
   .map((origin) => origin.trim());

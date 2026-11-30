@@ -1,4 +1,4 @@
-import { about, profile } from "../data/portfolioData";
+import { about, experience, profile } from "../data/portfolioData";
 import SectionHeading from "./SectionHeading";
 
 export default function About() {
@@ -23,6 +23,33 @@ export default function About() {
                 <path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
+
+            {experience.length > 0 && (
+              <div className="mt-10 border-t border-[var(--color-border)] pt-6">
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-wide text-[var(--color-accent)]">
+                  experience
+                </h3>
+                <ul className="mt-4 space-y-4">
+                  {experience.map((item) => (
+                    <li
+                      key={`${item.role}-${item.project}`}
+                      className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="font-semibold text-[var(--color-ink)]">{item.role}</p>
+                        <span className="font-mono text-xs text-[var(--color-ink-dim)]">
+                          {item.period}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{item.project}</p>
+                      <p className="mt-1 font-mono text-xs text-[var(--color-ink-dim)]">
+                        {item.location}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
 
           <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:col-span-2">
